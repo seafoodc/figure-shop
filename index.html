@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>公仔屋 · Gongjai House</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#" class="logo">
+        <span class="logo__icon">🧸</span>
+        <span class="logo__text">
+          <span data-i18n="brand.name">公仔屋</span>
+          <small data-i18n="brand.tagline">Gongjai House</small>
+        </span>
+      </a>
+      <nav class="nav" data-i18n-attr="aria-label:nav.label">
+        <a href="#shop" data-i18n="nav.shop">全部公仔</a>
+        <a href="#new" data-i18n="nav.new">新品</a>
+        <a href="#about" data-i18n="nav.about">關於</a>
+      </nav>
+      <div class="header__actions">
+        <div class="lang-switch" role="group" data-i18n-attr="aria-label:a11y.langSwitch">
+          <button type="button" class="lang-switch__btn lang-switch__btn--active" data-lang="zh" aria-pressed="true">中文</button>
+          <button type="button" class="lang-switch__btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="cart-btn" id="openCart" data-i18n-attr="aria-label:a11y.openCart">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M6 6L5 3H2"/></svg>
+          <span class="cart-btn__count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="container hero__content">
+        <p class="hero__tag" data-i18n="hero.tag">香港寄貨 · 正版現貨</p>
+        <h1>
+          <span data-i18n="hero.title">搵到你嘅</span><br />
+          <span data-i18n="hero.titleHighlight">命定公仔</span>
+        </h1>
+        <p class="hero__desc" data-i18n="hero.desc">盲盒、毛公仔、Figure 一次過睇晒。滿 $300 免運費，順豐到付。</p>
+        <div class="hero__actions">
+          <a href="#shop" class="btn btn--primary" data-i18n="hero.ctaShop">即刻選購</a>
+          <a href="#new" class="btn btn--ghost" data-i18n="hero.ctaNew">睇新品</a>
+        </div>
+        <ul class="hero__stats">
+          <li><strong>120+</strong><span data-i18n="hero.statStyles">款式</span></li>
+          <li><strong>4.9</strong><span data-i18n="hero.statRating">評分</span></li>
+          <li><strong>24h</strong><span data-i18n="hero.statShip">出貨</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="filters container" id="shop">
+      <div class="filters__row">
+        <h2 data-i18n="shop.title">全部公仔</h2>
+        <div class="filters__controls">
+          <input type="search" id="search" data-i18n-placeholder="shop.searchPlaceholder" placeholder="搜尋名稱或系列…" class="search" />
+          <div class="chips" id="categoryChips" role="tablist"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="products container">
+      <div class="grid" id="productGrid"></div>
+      <p class="empty" id="emptyState" hidden data-i18n="shop.empty">搵唔到相關公仔，試下其他關鍵字。</p>
+    </section>
+
+    <section class="banner container" id="new">
+      <div class="banner__card">
+        <div>
+          <p class="banner__label" data-i18n="banner.label">本週新品</p>
+          <h3 data-i18n="banner.title">Spring Drop 系列</h3>
+          <p data-i18n="banner.desc">預訂滿額送限定貼紙，3 月底前到貨。</p>
+        </div>
+        <a href="#shop" class="btn btn--primary btn--sm" data-i18n="banner.cta">去睇系列</a>
+      </div>
+    </section>
+
+    <section class="about container" id="about">
+      <h2 data-i18n="about.title">點解揀公仔屋？</h2>
+      <div class="about__grid" id="aboutGrid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p data-i18n="footer.copy">© 2026 公仔屋 Gongjai House · 示範網站</p>
+      <p data-i18n="footer.pay">付款：PayMe · FPS · 信用卡（示範）</p>
+    </div>
+  </footer>
+
+  <dialog class="modal" id="productModal">
+    <article class="modal__card" id="modalContent"></article>
+  </dialog>
+
+  <aside class="cart" id="cartDrawer" aria-hidden="true">
+    <div class="cart__panel">
+      <header class="cart__header">
+        <h3 data-i18n="cart.title">購物車</h3>
+        <button type="button" class="icon-btn" id="closeCart" data-i18n-attr="aria-label:a11y.close">✕</button>
+      </header>
+      <ul class="cart__items" id="cartItems"></ul>
+      <footer class="cart__footer">
+        <div class="cart__row"><span data-i18n="cart.subtotal">小計</span><strong id="subtotal">$0</strong></div>
+        <div class="cart__row cart__row--muted">
+          <span data-i18n="cart.shipping">運費</span>
+          <span id="shipping">—</span>
+        </div>
+        <div class="cart__row cart__total">
+          <span data-i18n="cart.total">總計</span>
+          <strong id="total">$0</strong>
+        </div>
+        <button type="button" class="btn btn--primary btn--block" id="checkoutBtn" data-i18n="cart.checkout">WhatsApp 落單</button>
+        <p class="cart__note" data-i18n="cart.note">示範站：按鈕會開 WhatsApp 訊息，唔會真正扣款。</p>
+      </footer>
+    </div>
+    <button type="button" class="cart__backdrop" id="cartBackdrop" data-i18n-attr="aria-label:a11y.closeCart"></button>
+  </aside>
+
+  <script src="i18n.js"></script>
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
